@@ -140,7 +140,6 @@ Sam's interests:
 - me@[this domain]
 - https://github.com/the-snesler
 - https://discord.gg/W59fcbydeG (username \`tsni\`)
-- https://twitter.com/tsuniHD
 - https://www.instagram.com/tetratsunami
 - https://www.linkedin.com/in/sam-nesler/
 
