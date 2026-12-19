@@ -6,15 +6,14 @@ import FeaturedProjectCard from '@/components/cards/FeaturedProjectCard.astro';
 import ProjectAccordionRow from '@/components/cards/ProjectAccordionRow.astro';
 import { PROJECT_CATEGORIES } from '@/consts';
 import projectsData from '@/content/projects.json';
+import Github from '~icons/simple-icons/github';
 
 const IMAGE_ASSET_BASE = '/src/assets/images/projects/';
 const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/projects/*.{png,jpg,jpeg,webp}', { eager: true });
 
 // The content layer's data store doesn't preserve file order, so sort by position in projects.json.
 const fileOrder = new Map(projectsData.map((project, index) => [project.id, index]));
-const projectsCollection = (await getCollection('projects')).sort(
-  (a, b) => (fileOrder.get(a.id) ?? Infinity) - (fileOrder.get(b.id) ?? Infinity)
-);
+const projectsCollection = (await getCollection('projects')).sort((a, b) => (fileOrder.get(a.id) ?? Infinity) - (fileOrder.get(b.id) ?? Infinity));
 const projects = projectsCollection
   .map(project => {
     const src = project.data.image.startsWith('http') ? project.data.image : imageModules[`${IMAGE_ASSET_BASE}${project.data.image}`]?.default;
@@ -99,4 +98,9 @@ const groups = Object.entries(PROJECT_CATEGORIES)
       </section>
     ))
   }
+  <p>
+    <a href="https://github.com/the-snesler" class="hover:text-accent gap-2 underline"
+      ><Github class="mr-2 inline-block align-baseline" />There are more projects on my GitHub, too.</a
+    >
+  </p>
 </div>
