@@ -34,6 +34,13 @@ const getClientIP = (request: Request): string | undefined => {
   return undefined;
 };
 
+// Cloudflare attaches approximate geolocation to each request; any field may be missing.
+const describeOrigin = (request: Request): string => {
+  const { cf } = request as Request & { cf?: Partial<IncomingRequestCfProperties> };
+  const location = [cf?.city, cf?.region, cf?.country].filter(Boolean).join(', ') || 'unknown location';
+  return cf?.asOrganization ? `${location} via ${cf.asOrganization}` : location;
+};
+
 const getBlockedIPs = async (): Promise<Set<string>> => {
   try {
     const obj = await env.DRAWINGS.get(BLOCKED_IPS_KEY);
@@ -184,7 +191,9 @@ export const POST: APIRoute = async ({ request }) => {
     await fetch(GUESTBOOK_WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content: `A new drawing has been posted from IP: ${clientIP}` })
+      body: JSON.stringify({
+        content: `A new samnesler.com drawing has been posted from IP: ${clientIP} (${describeOrigin(request)})`
+      })
     });
 
     return new Response('Drawing received', { status: 200 });
